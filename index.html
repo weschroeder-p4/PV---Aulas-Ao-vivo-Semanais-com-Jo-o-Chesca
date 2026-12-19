@@ -221,10 +221,13 @@ header{padding:18px 0;border-bottom:1px solid var(--borda);text-align:center}
 .preco{font-size:58px;font-weight:800;color:var(--azul-escuro);line-height:1.05;margin:4px 0}
 .preco small{font-size:22px;font-weight:700}
 .preco-detalhe{font-size:16px;color:var(--verde-escuro);font-weight:700;margin-bottom:24px}
-.selos{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--texto-suave)}
+.selos{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--texto-suave)}
 .btn-cta{display:inline-block;background:var(--verde);color:#fff;font-size:18px;font-weight:700;padding:18px 36px;border-radius:50px;text-decoration:none;box-shadow:0 8px 24px rgba(47,174,106,.4);transition:all .2s;border:0;cursor:pointer;font-family:inherit;min-height:44px;line-height:1.3}
 .btn-cta:hover{background:var(--verde-escuro);transform:translateY(-2px)}
 .btn-cta.large{padding:22px 44px;font-size:20px}
+
+.selo-hotmart{height:24px;width:auto;display:inline-block;vertical-align:middle}
+.btn-cta{text-align:center}
 
 /* Conversa séria */
 .serio-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
@@ -260,20 +263,6 @@ footer p{margin-bottom:8px}
 footer a{color:#c9cee3}
 .aviso-psi{max-width:760px;margin:0 auto 16px;font-size:13px}
 
-/* Pré-checkout */
-.modal{position:fixed;inset:0;background:rgba(13,17,34,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
-.modal.aberto{display:flex}
-.modal-box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:30px 26px;position:relative;box-shadow:var(--shadow-lg)}
-.modal-box h3{font-size:21px;margin-bottom:4px}
-.modal-box p.m-sub{color:var(--texto-suave);font-size:15px;margin-bottom:18px}
-.modal-box label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
-.modal-box input[type=text],.modal-box input[type=email],.modal-box input[type=tel]{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:10px;font-size:16px;font-family:inherit}
-.modal-box input:focus{outline:2px solid var(--verde);border-color:transparent}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--texto-suave);margin:14px 0 18px}
-.consent input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
-.modal-box .btn-cta{width:100%}
-.fechar{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;color:var(--texto-suave);cursor:pointer;width:44px;height:44px}
-.erro{color:#c0392b;font-size:13px;margin-top:8px;display:none}
 
 /* Responsivo */
 @media (max-width:1024px){.depo-grid{columns:2}}
@@ -534,8 +523,8 @@ footer a{color:#c9cee3}
       <p class="preco-label">Assinatura anual · à vista</p>
       <div class="preco"><small>R$</small> 47,00</div>
       <p class="preco-detalhe">ou 12x de R$ 4,86</p>
-      <button type="button" class="btn-cta large js-checkout">Quero participar dos encontros</button>
-      <div class="selos"><span>🔒 Pagamento seguro</span><span>🛡️ Garantia de 7 dias</span><span>✅ Hotmart</span></div>
+      <a href="https://pay.hotmart.com/T109065396H" class="btn-cta large js-checkout">Quero participar dos encontros</a>
+      <div class="selos"><span>🔒 Pagamento seguro</span><span>🛡️ Garantia de 7 dias</span><span><img src="assets/hotmart.webp" width="72" height="24" alt="Hotmart" class="selo-hotmart" loading="lazy" decoding="async"></span></div>
     </div>
   </div>
 </section>
@@ -585,8 +574,8 @@ footer a{color:#c9cee3}
       <p class="preco-label">Assinatura anual · à vista</p>
       <div class="preco"><small>R$</small> 47,00</div>
       <p class="preco-detalhe">ou 12x de R$ 4,86</p>
-      <button type="button" class="btn-cta large js-checkout">Quero garantir meu acesso</button>
-      <div class="selos"><span>🔒 Pagamento seguro</span><span>🛡️ Garantia de 7 dias</span></div>
+      <a href="https://pay.hotmart.com/T109065396H" class="btn-cta large js-checkout">Quero garantir meu acesso</a>
+      <div class="selos"><span>🔒 Pagamento seguro</span><span>🛡️ Garantia de 7 dias</span><span><img src="assets/hotmart.webp" width="72" height="24" alt="Hotmart" class="selo-hotmart" loading="lazy" decoding="async"></span></div>
     </div>
   </div>
 </section>
@@ -605,7 +594,7 @@ footer a{color:#c9cee3}
       <details class="faq-item"><summary>Já sou membro da Behave. Preciso comprar?</summary><div class="faq-resposta">Não. Membros da Behave já têm acesso aos encontros ao vivo.</div></details>
     </div>
     <div class="cta-final">
-      <button type="button" class="btn-cta large js-checkout">Quero participar dos encontros</button>
+      <a href="https://pay.hotmart.com/T109065396H" class="btn-cta large js-checkout">Quero participar dos encontros</a>
     </div>
   </div>
 </section>
@@ -621,79 +610,13 @@ footer a{color:#c9cee3}
   </div>
 </footer>
 
-<!-- PRÉ-CHECKOUT -->
-<div class="modal" id="precheckout" role="dialog" aria-modal="true" aria-labelledby="pc-titulo">
-  <div class="modal-box">
-    <button type="button" class="fechar" aria-label="Fechar">×</button>
-    <h3 id="pc-titulo">Falta pouco</h3>
-    <p class="m-sub">Preencha seus dados para seguir ao pagamento seguro.</p>
-    <form id="pc-form" novalidate>
-      <label for="pc-nome">Nome</label>
-      <input type="text" id="pc-nome" name="nome" autocomplete="name" required>
-      <label for="pc-email">E-mail</label>
-      <input type="email" id="pc-email" name="email" autocomplete="email" required>
-      <label for="pc-tel">WhatsApp com DDD</label>
-      <input type="tel" id="pc-tel" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(45) 99999-9999" required>
-      <label class="consent"><input type="checkbox" id="pc-consent" required><span>Aceito receber contato sobre o encontro por e-mail e WhatsApp, conforme a <a href="https://behave.joaochesca.com.br/privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
-      <button type="submit" class="btn-cta">Ir para o pagamento</button>
-      <p class="erro" id="pc-erro">Preencha nome, e-mail, WhatsApp com DDD e aceite o contato.</p>
-    </form>
-  </div>
-</div>
 
 <script>
 (function(){
-  // Defina o link do checkout da Hotmart (assinatura anual R$ 47)
-  var CHECKOUT_URL = "https://pay.hotmart.com/T109065396H";
-  var WEBHOOK = "https://n8n.p4gestao.com.br/webhook/behave-precheckout";
-  var PRODUTO = "Encontro Ao Vivo com João Chesca";
-
-  var modal = document.getElementById('precheckout');
-  var form = document.getElementById('pc-form');
-  var erro = document.getElementById('pc-erro');
-  var params = new URLSearchParams(location.search);
-  var utms = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
-
-  function abrir(){modal.classList.add('aberto');document.getElementById('pc-nome').focus();}
-  function fechar(){modal.classList.remove('aberto');}
-  document.querySelectorAll('.js-checkout').forEach(function(b){b.addEventListener('click',abrir);});
-  modal.querySelector('.fechar').addEventListener('click',fechar);
-  modal.addEventListener('click',function(e){if(e.target===modal)fechar();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
-
-  function irParaCheckout(nome,email,ddd,numero){
-    if(!CHECKOUT_URL){console.log('CHECKOUT_URL não definido');return;}
-    var u = new URL(CHECKOUT_URL);
-    u.searchParams.set('name',nome);
-    u.searchParams.set('email',email);
-    u.searchParams.set('phoneac',ddd);
-    u.searchParams.set('phonenumber',numero);
-    utms.forEach(function(k){if(params.get(k))u.searchParams.set(k,params.get(k));});
-    location.href = u.toString();
-  }
-
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var nome = document.getElementById('pc-nome').value.trim();
-    var email = document.getElementById('pc-email').value.trim().toLowerCase();
-    var tel = document.getElementById('pc-tel').value.replace(/\D/g,'');
-    if(tel.indexOf('55')===0 && tel.length>11) tel = tel.slice(2);
-    var ok = nome && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && tel.length>=10 && tel.length<=11 && document.getElementById('pc-consent').checked;
-    if(!ok){erro.style.display='block';return;}
-    erro.style.display='none';
-    var ddd = tel.slice(0,2), numero = tel.slice(2);
-
-    var body = new URLSearchParams();
-    body.set('nome',nome); body.set('email',email); body.set('telefone','55'+tel); body.set('produto',PRODUTO);
-    utms.forEach(function(k){body.set(k,params.get(k)||'');});
-
-    if(window.fbq) fbq('track','Lead');
-
-    var foi = false;
-    function seguir(){if(foi)return;foi=true;irParaCheckout(nome,email,ddd,numero);}
-    setTimeout(seguir,1500);
-    fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString(),keepalive:true})
-      .then(seguir).catch(seguir);
+  var q=new URLSearchParams(location.search),keep=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','src','sck'];
+  document.querySelectorAll('.js-checkout').forEach(function(a){
+    var u=new URL(a.href);keep.forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k));});a.href=u.toString();
+    a.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout');});
   });
 })();
 </script>
